@@ -1,0 +1,21 @@
+{
+  "name": "dencoseca-skills",
+  "version": "0.1.0",
+  "description": "A collection of reusable personal skills for Codex and Claude Code.",
+  "author": {
+    "name": "dencoseca"
+  },
+  "homepage": "https://github.com/dencoseca/skills",
+  "repository": "https://github.com/dencoseca/skills",
+  "keywords": ["skills", "productivity", "development"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dencoseca Skills",
+    "shortDescription": "Reusable skills for everyday development work.",
+    "longDescription": "A growing collection of reusable personal skills, installed together as one plugin across Codex and Claude Code.",
+    "developerName": "dencoseca",
+    "category": "Productivity",
+    "capabilities": ["Interactive"],
+    "defaultPrompt": "Show me the skills available in Dencoseca Skills."
+  }
+}

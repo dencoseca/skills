@@ -1,30 +1,30 @@
 # Skills
 
-Personal agent skills packaged for Codex and Claude Code. Each skill is an independently installable plugin under `plugins/`.
+Personal agent skills packaged together as one plugin for Codex and Claude Code. Install the plugin once to get every skill in this repository.
 
 ## Available skills
 
 | Skill | Purpose |
 | --- | --- |
-| [`guided-tour`](plugins/guided-tour/skills/guided-tour/) | Walk through code changes one stop at a time, pausing for questions. |
+| [`guided-tour`](plugins/dencoseca-skills/skills/guided-tour/) | Walk through code changes one stop at a time, pausing for questions. |
 
 ## Install in Codex
 
 ```sh
 codex plugin marketplace add dencoseca/skills
-codex plugin add guided-tour@dencoseca-skills
+codex plugin add dencoseca-skills@dencoseca-skills
 ```
 
-Start a new Codex session, then invoke the skill with `$guided-tour:guided-tour` or ask for a guided tour naturally.
+Start a new Codex session, then invoke the skill with `$dencoseca-skills:guided-tour` or ask for a guided tour naturally.
 
 ## Install in Claude Code
 
 ```sh
 claude plugin marketplace add dencoseca/skills
-claude plugin install guided-tour@dencoseca-skills
+claude plugin install dencoseca-skills@dencoseca-skills
 ```
 
-Run `/reload-plugins` if Claude Code asks you to reload. Invoke the skill with `/guided-tour:guided-tour` or ask for a guided tour naturally.
+Run `/reload-plugins` if Claude Code asks you to reload. Invoke the skill with `/dencoseca-skills:guided-tour` or ask for a guided tour naturally.
 
 ## Updating
 
@@ -34,23 +34,26 @@ Codex:
 
 ```sh
 codex plugin marketplace upgrade dencoseca-skills
-codex plugin remove guided-tour@dencoseca-skills
-codex plugin add guided-tour@dencoseca-skills
+codex plugin remove dencoseca-skills@dencoseca-skills
+codex plugin add dencoseca-skills@dencoseca-skills
 ```
 
 Claude Code:
 
 ```sh
 claude plugin marketplace update dencoseca-skills
-claude plugin update guided-tour@dencoseca-skills
+claude plugin update dencoseca-skills@dencoseca-skills
 ```
 
 ## Adding another skill
 
-Add each skill as its own plugin at `plugins/<skill-name>/`, with the skill instructions at `plugins/<skill-name>/skills/<skill-name>/SKILL.md`. Register it in both marketplace catalogs:
+Add each new skill under the existing plugin:
 
-- `.agents/plugins/marketplace.json` for Codex
-- `.claude-plugin/marketplace.json` for Claude Code
+```text
+plugins/dencoseca-skills/skills/<skill-name>/SKILL.md
+```
+
+There is no new marketplace entry or installation command to add. Once the repository is updated and the `dencoseca-skills` plugin is refreshed, the new skill is included automatically.
 
 Validate the repository with Claude Code before committing:
 

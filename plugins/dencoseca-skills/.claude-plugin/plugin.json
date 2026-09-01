@@ -1,6 +1,6 @@
 {
-  "name": "guided-tour",
-  "description": "Walk through code changes one stop at a time, pausing for questions.",
+  "name": "dencoseca-skills",
+  "description": "A collection of reusable personal skills for Codex and Claude Code.",
   "author": {
     "name": "dencoseca"
   },

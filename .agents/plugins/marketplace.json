@@ -5,10 +5,10 @@
   },
   "plugins": [
     {
-      "name": "guided-tour",
+      "name": "dencoseca-skills",
       "source": {
         "source": "local",
-        "path": "./plugins/guided-tour"
+        "path": "./plugins/dencoseca-skills"
       },
       "policy": {
         "installation": "AVAILABLE",
