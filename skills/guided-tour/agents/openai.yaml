@@ -1,0 +1,4 @@
+interface:
+  display_name: "Guided Tour"
+  short_description: "Walk through code changes one stop at a time"
+  default_prompt: "Use $guided-tour to walk me through the changes on this branch."
