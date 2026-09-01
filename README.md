@@ -1,47 +1,59 @@
 # Skills
 
-Personal, reusable agent skills. Each skill lives in its own directory under `skills/` so it can be installed independently.
+Personal agent skills packaged for Codex and Claude Code. Each skill is an independently installable plugin under `plugins/`.
 
 ## Available skills
 
 | Skill | Purpose |
 | --- | --- |
-| [`guided-tour`](skills/guided-tour/) | Walk through code changes one stop at a time, pausing for questions. |
+| [`guided-tour`](plugins/guided-tour/skills/guided-tour/) | Walk through code changes one stop at a time, pausing for questions. |
 
-## Install a skill in Codex
-
-Install `guided-tour` from GitHub:
+## Install in Codex
 
 ```sh
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo dencoseca/skills \
-  --path skills/guided-tour
+codex plugin marketplace add dencoseca/skills
+codex plugin add guided-tour@dencoseca-skills
 ```
 
-The skill is available on the next Codex turn. The installer stops if a skill with the same name already exists, so remove or rename the existing installation before reinstalling an update.
+Start a new Codex session, then invoke the skill with `$guided-tour:guided-tour` or ask for a guided tour naturally.
 
-To install into a different Codex home, set `CODEX_HOME` for that command:
+## Install in Claude Code
 
 ```sh
-export CODEX_HOME=/path/to/codex-home
-python3 "$CODEX_HOME/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
-  --repo dencoseca/skills \
-  --path skills/guided-tour
+claude plugin marketplace add dencoseca/skills
+claude plugin install guided-tour@dencoseca-skills
 ```
 
-For a private repository, use an environment that already has GitHub credentials or provide `GITHUB_TOKEN`/`GH_TOKEN`.
+Run `/reload-plugins` if Claude Code asks you to reload. Invoke the skill with `/guided-tour:guided-tour` or ask for a guided tour naturally.
 
-## Add another skill
+## Updating
 
-1. Create `skills/<skill-name>/SKILL.md`.
-2. Use lowercase letters, digits, and hyphens for the directory and frontmatter `name`.
-3. Add a concise `description` explaining what the skill does and when it should activate.
-4. Add optional resources only when needed: `agents/`, `scripts/`, `references/`, or `assets/`.
-5. Validate the skill before committing:
+After changes are pushed, refresh the marketplace and installed plugin on each machine.
+
+Codex:
 
 ```sh
-python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-creator/scripts/quick_validate.py" \
-  skills/<skill-name>
+codex plugin marketplace upgrade dencoseca-skills
+codex plugin remove guided-tour@dencoseca-skills
+codex plugin add guided-tour@dencoseca-skills
 ```
 
-Keep each skill self-contained. Link conditional detail from `SKILL.md` into focused files under `references/` rather than loading every detail by default.
+Claude Code:
+
+```sh
+claude plugin marketplace update dencoseca-skills
+claude plugin update guided-tour@dencoseca-skills
+```
+
+## Adding another skill
+
+Add each skill as its own plugin at `plugins/<skill-name>/`, with the skill instructions at `plugins/<skill-name>/skills/<skill-name>/SKILL.md`. Register it in both marketplace catalogs:
+
+- `.agents/plugins/marketplace.json` for Codex
+- `.claude-plugin/marketplace.json` for Claude Code
+
+Validate the repository with Claude Code before committing:
+
+```sh
+claude plugin validate .
+```

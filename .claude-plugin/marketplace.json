@@ -1,0 +1,13 @@
+{
+  "name": "dencoseca-skills",
+  "owner": {
+    "name": "dencoseca"
+  },
+  "plugins": [
+    {
+      "name": "guided-tour",
+      "source": "./plugins/guided-tour",
+      "description": "Walk through code changes one stop at a time, pausing for questions."
+    }
+  ]
+}

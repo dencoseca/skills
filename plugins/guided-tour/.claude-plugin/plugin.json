@@ -1,0 +1,9 @@
+{
+  "name": "guided-tour",
+  "description": "Walk through code changes one stop at a time, pausing for questions.",
+  "author": {
+    "name": "dencoseca"
+  },
+  "homepage": "https://github.com/dencoseca/skills",
+  "repository": "https://github.com/dencoseca/skills"
+}

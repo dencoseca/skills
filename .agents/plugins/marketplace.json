@@ -1,0 +1,20 @@
+{
+  "name": "dencoseca-skills",
+  "interface": {
+    "displayName": "Dencoseca Skills"
+  },
+  "plugins": [
+    {
+      "name": "guided-tour",
+      "source": {
+        "source": "local",
+        "path": "./plugins/guided-tour"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
