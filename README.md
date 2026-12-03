@@ -6,6 +6,7 @@ Personal agent skills packaged together as one plugin for Codex and Claude Code.
 
 | Skill | Purpose |
 | --- | --- |
+| [`address-pr-comments`](plugins/dencoseca-skills/skills/address-pr-comments/) | Work through PR review feedback one thread at a time, with approval before edits and replies. |
 | [`guided-tour`](plugins/dencoseca-skills/skills/guided-tour/) | Walk through code changes one stop at a time, pausing for questions. |
 
 ## Install in Codex
