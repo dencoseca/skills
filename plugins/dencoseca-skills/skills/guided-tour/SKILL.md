@@ -40,7 +40,7 @@ Do the research up front so stops explain *why*, not just *what*:
 Rules for every stop message:
 
 - **One stop per message. Never two.** Even if a stop turns out small.
-- Reference every piece of code as `path/from/repo/root.ts:line` — these render as clickable links. **Verify line numbers against the working tree** (grep for anchors) before citing; never trust line numbers remembered from diffs, which drift.
+- Throughout the tour, including follow-up answers, use a repo-relative path and exactly one line number for every file link, e.g. `src/router.ts:12`. Never use a line range in a file link. For a block, link to its first relevant line. If another location matters, give it a separate link. **Verify each line number against the working tree** before citing it.
 - Lead with the problem the code solves, then walk the code, then connect it outward: which ticket/contract rule demanded it, what it deliberately doesn't do, what depends on it.
 - Name known limitations and accepted defects plainly, including who owns the fix and where it's tracked.
 - Point out recurring patterns the first time they appear ("you'll see this guard eight more times") so later stops can move faster.
